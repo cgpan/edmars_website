@@ -5,7 +5,7 @@
   <meta name="google-site-verification" content="f1SOW2rlBn2OZ2wEit5apbfDKtJXCdaw0CN22K308r4" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EDM-ARS &amp; LSAR &mdash; Educational Data Mining Research Tools</title>
-  <meta name="description" content="EDM-ARS automates end-to-end educational data mining research, from raw data to ACM-formatted paper. LSAR provides automated peer review across 8 quality dimensions for learning science conferences." />
+  <meta name="description" content="EDM-ARS automates end-to-end educational data mining research — prediction, causal inference and psychometrics — from raw data to a formatted manuscript. LSAR provides automated peer review across 8 dimensions for 12 learning science venues, with thresholds calibrated on published papers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -32,9 +32,9 @@
     <canvas id="mars-canvas" aria-hidden="true"></canvas>
     <div class="hero-vignette"></div>
     <div class="hero-content">
-      <p class="hero-badge">🪐 EDM-ARS &nbsp;·&nbsp; v1.2 · Open Source</p>
+      <p class="hero-badge">🪐 EDM-ARS &nbsp;·&nbsp; v5 · Open Source</p>
       <h1>Educational Data Mining<br><span>Automated</span> Research System</h1>
-      <p class="tagline">A multi-agent LLM pipeline that turns a dataset and a research prompt into a complete, reviewer-ready academic paper — with automated quality review via LSAR.</p>
+      <p class="tagline">A multi-agent LLM pipeline that turns a dataset and a research prompt into a complete, reviewer-ready academic paper — across prediction, causal inference and psychometrics — then scores it against thresholds calibrated on papers those venues actually published.</p>
       <div class="hero-buttons">
         <a class="btn btn-primary" href="#pipeline">System Architecture</a>
         <a class="btn btn-outline" href="#capabilities">Key Features</a>
@@ -44,20 +44,20 @@
     </div>
     <div class="hero-stats">
       <div class="hero-stat">
-        <div class="hero-stat-val">6</div>
-        <div class="hero-stat-label">Specialized Agents</div>
+        <div class="hero-stat-val">5</div>
+        <div class="hero-stat-label">Study Types Supported</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val">7/10</div>
-        <div class="hero-stat-label">Critic Quality Score</div>
+        <div class="hero-stat-val">12</div>
+        <div class="hero-stat-label">Review Venues (LSAR)</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val">10-15 min</div>
-        <div class="hero-stat-label">Demo Runtime</div>
+        <div class="hero-stat-val">30–60 min</div>
+        <div class="hero-stat-label">End-to-End Runtime</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val">$2–$5</div>
-        <div class="hero-stat-label">Typical API Cost Per Paper</div>
+        <div class="hero-stat-val">$0.15</div>
+        <div class="hero-stat-label">Measured Cost Per Paper</div>
       </div>
     </div>
   </section>
@@ -67,29 +67,32 @@
     <p class="section-label">Overview</p>
     <h3 class="section-title">What It Does</h3>
     <p class="section-body">
-      Inspired by <a href="https://analemma.ai/blog/introducing-fars/" target="_blank" rel="noopener noreferrer">FARS</a>, EDM-ARS is an open-source, domain-specific multi-agent LLM pipeline that automates the complete workflow of educational data mining research, starting from prediction tasks as its first supported paradigm. Given the HSLS:09 dataset and a research prompt, it formulates a research question, engineers features, trains and compares multiple ML models, runs SHAP explainability and subgroup fairness analysis, retrieves real citations via the <strong>Semantic Scholar API</strong> with three-layer verification (exact title match, Jaccard similarity, CrossRef cross-validation), and produces a complete <strong>ACM <em>sigconf</em>-formatted LaTeX paper</strong> — with a built-in Critic agent that enforces methodological rigor through automated peer review and targeted revision loops.
+      Inspired by <a href="https://analemma.ai/blog/introducing-fars/" target="_blank" rel="noopener noreferrer">FARS</a>, EDM-ARS is an open-source, domain-specific multi-agent LLM pipeline that automates the complete workflow of educational data mining research. Given a curated dataset and a research prompt, it formulates a research question, engineers the analytic sample, runs the analysis, retrieves real citations via the <strong>Semantic Scholar API</strong> with three-layer verification (exact title match, Jaccard similarity, CrossRef cross-validation), and produces a complete <strong>LaTeX manuscript</strong> in ACM <em>sigconf</em> or APA-7 journal format — with a built-in Critic agent that enforces methodological rigor through automated peer review and targeted revision loops.
+    </p>
+    <p class="section-body">
+      v5 covers <strong>five study types</strong>: predictive modeling, three causal-inference designs (selection-on-observables, individualized treatment regimes, difference-in-differences), and psychometrics (IRT, measurement invariance, DIF, cognitive diagnosis). Ten estimation methods are certified against synthetic data with known ground truth before they are allowed near a real dataset. Four datasets are curated: <strong>HSLS:09</strong>, <strong>ELS:2002</strong>, <strong>ASSISTments 2009&ndash;10</strong>, and a constructed ELS&times;HSLS cross-cohort panel.
     </p>
 
     <div class="about-grid">
       <div class="about-item">
         <div class="about-item-icon">🎓</div>
         <h4>Domain-Specific Design</h4>
-        <p>Built around the HSLS:09 longitudinal dataset with a <strong>three-tier variable registry</strong>: ~95 hand-curated Tier 1 variables with educational annotations, auto-generated Tier 2 variables, and Tier 3 exclusions (weights, IDs) enforced programmatically. v1.2 adds <strong>multilevel analysis</strong> with automatic school-clustering detection and intraclass correlation for HSLS:09's nested structure.</p>
+        <p>Each dataset carries a <strong>three-tier variable registry</strong>: hand-curated Tier 1 variables with educational annotations, auto-generated Tier 2 variables, and Tier 3 exclusions (weights, IDs) enforced programmatically. Survey-design realities — school clustering, sentinel missing codes, legitimate skips, suppressed identifiers — are encoded per dataset rather than left for the model to infer.</p>
       </div>
       <div class="about-item">
-        <div class="about-item-icon">📄</div>
-        <h4>Real Academic Output</h4>
-        <p>A new <strong>OutlineAgent</strong> creates adaptive paper outlines before writing, then the Writer fills prose into an ACM sigconf LaTeX skeleton with <strong>preamble protection</strong> — preventing LLM outputs from corrupting formatting, ensuring structurally correct output every time.</p>
+        <div class="about-item-icon">🧩</div>
+        <h4>Skill-Based Architecture</h4>
+        <p><strong>70 composable skills</strong> across four layers — task type, dataset, methodology and writing — are matched at runtime and injected into each agent's prompt. Adding a capability means adding a skill, not enlarging a prompt. Skills marked <em>mandatory</em> bypass the size cap, because a rule whose violation corrupts output silently must always reach the agent.</p>
       </div>
       <div class="about-item">
-        <div class="about-item-icon">🔁</div>
-        <h4>Critic-Gated Revision Loop</h4>
-        <p>After analysis, the Critic reviews all prior agents' outputs and can route targeted revisions back to any stage — up to 2 cycles — before writing begins. v1.2 strengthens <strong>gap-driven research questions</strong> with novelty requirements and theoretical motivation.</p>
+        <div class="about-item-icon">🔬</div>
+        <h4>Certified Before Live Use</h4>
+        <p>Every estimator faces a <strong>synthetic-data gate</strong> before it touches real data: a data-generating process with a known true effect, and the method must recover it. Difference-in-differences was held back until it hit 0.006 bias and detected pre-trend violations at a rate of 1.0.</p>
       </div>
       <div class="about-item">
-        <div class="about-item-icon">💾</div>
-        <h4>Checkpoint & Resume</h4>
-        <p>Pipeline state is serialized to <code>checkpoint.json</code> after every stage. Interrupted runs resume from the last completed stage — no work is lost.</p>
+        <div class="about-item-icon">🛑</div>
+        <h4>Deterministic Honesty Guards</h4>
+        <p>Prompting a model not to invent numbers does not stop it. Every figure in the manuscript is <strong>reconciled against the analysis artifacts</strong>, unverifiable claims are flagged, and a paper whose numbers cannot be traced is blocked from passing the gate — regardless of how well it reads.</p>
       </div>
     </div>
   </section>
@@ -131,7 +134,7 @@
               <span class="p-node-num">3</span>
             </div>
             <div class="p-name">Analyst</div>
-            <div class="p-desc">Trains model battery (LR, RF, XGBoost, ElasticNet, MLP, Stacking), runs SHAP &amp; subgroup analysis in phased execution</div>
+            <div class="p-desc">Runs the battery for the study type &mdash; ML models with SHAP and subgroup fairness, causal estimators with balance and overlap diagnostics, or IRT and invariance models via the R bridge</div>
           </div>
 
           <div class="p-step">
@@ -187,7 +190,7 @@
       <div class="cap-card">
         <div class="cap-icon">🤖</div>
         <p class="cap-stat">6 Specialized Agents</p>
-        <p class="cap-desc">Coordinated by a state-machine orchestrator. Each agent has its own system prompt, temperature, and model tier (Opus for Critic, Sonnet for all others). v1.2 adds the OutlineAgent for adaptive paper planning.</p>
+        <p class="cap-desc">Coordinated by a state-machine orchestrator. Each agent has its own system prompt, temperature and model routing, configurable per stage. The reference configuration runs the whole pipeline on <strong>DeepSeek-v4-pro</strong>; Anthropic, OpenAI and MiniMax backends are supported through the same interface.</p>
       </div>
       <div class="cap-card">
         <div class="cap-icon">📜</div>
@@ -207,7 +210,7 @@
       <div class="cap-card">
         <div class="cap-icon">⚗️</div>
         <p class="cap-stat">6-Model Battery</p>
-        <p class="cap-desc">Logistic Regression, Random Forest, XGBoost, ElasticNet, MLP, and a Stacking Ensemble are trained, compared, and reported with SHAP explainability. v1.2 adds a <strong>Model Quality Gate</strong> (AUC &ge; 0.60 for classification, R&sup2; &ge; 0.05 for regression) before computing SHAP.</p>
+        <p class="cap-desc">Logistic Regression, Random Forest, XGBoost, ElasticNet, MLP, and a Stacking Ensemble are trained, compared, and reported with SHAP explainability. A <strong>Model Quality Gate</strong> (AUC &ge; 0.60 for classification, R&sup2; &ge; 0.05 for regression) runs before SHAP, so a model that has learned nothing is not given an interpretation.</p>
       </div>
       <div class="cap-card">
         <div class="cap-icon">🐳</div>
@@ -215,19 +218,29 @@
         <p class="cap-desc">LLM-generated analysis code executes inside a Docker sandbox (network-disabled). Gracefully falls back to subprocess when Docker is unavailable.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-icon">📋</div>
-        <p class="cap-stat">Outline-First Writing <span class="cap-new">New</span></p>
-        <p class="cap-desc">A dedicated OutlineAgent creates adaptive section-level outlines before prose generation, adjusting structure based on model convergence, surprising predictors, and subgroup disparities.</p>
+        <div class="cap-icon">🎯</div>
+        <p class="cap-stat">Causal Inference <span class="cap-new">New</span></p>
+        <p class="cap-desc">Selection-on-observables (matching, IPW, regression adjustment, AIPW/TMLE), causal forests for heterogeneous effects, individualized treatment regimes, and difference-in-differences. Estimands are declared before estimation; balance, overlap and unmeasured-confounding sensitivity are reported as a matter of course.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-icon">🏫</div>
-        <p class="cap-stat">Multilevel Analysis <span class="cap-new">New</span></p>
-        <p class="cap-desc">Automatic school-clustering detection and intraclass correlation computation for HSLS:09's nested data structure, supporting hierarchical modeling insights.</p>
+        <div class="cap-icon">📐</div>
+        <p class="cap-stat">Psychometrics <span class="cap-new">New</span></p>
+        <p class="cap-desc">Item response theory, graded response models, measurement invariance testing, differential item functioning, and cognitive diagnosis (DINA / G-DINA) — executed in R through a bridge, with degeneracy reported rather than hidden.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-icon">🔬</div>
-        <p class="cap-stat">Sensitivity Analysis <span class="cap-new">New</span></p>
-        <p class="cap-desc">Drop-and-retrain protocols for high-missingness variables, testing robustness of findings against missing data patterns and flagging potential concerns.</p>
+        <div class="cap-icon">🧾</div>
+        <p class="cap-stat">Numeric Reconciliation <span class="cap-new">New</span></p>
+        <p class="cap-desc">Every number in the manuscript is matched back to the analysis outputs that produced it. An audit once found a paper that scored well while reporting fabricated values for fields the analysis left empty; that class of failure is now blocked deterministically rather than discouraged by prompt.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">📏</div>
+        <p class="cap-stat">Calibrated Review Gate <span class="cap-new">New</span></p>
+        <p class="cap-desc">Papers are scored by LSAR against the 25th percentile of papers the target venue actually published — not an arbitrary threshold. Borderline verdicts trigger median-of-three sampling, because a single review carries real measurement noise.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">💵</div>
+        <p class="cap-stat">Measured Token Accounting <span class="cap-new">New</span></p>
+        <p class="cap-desc">Every run records prompt, completion and cached-input tokens per call. Rates live in configuration, so a price change re-prices past runs without re-running them, and an unpriced model yields <code>null</code> rather than a silent zero.</p>
       </div>
     </div>
   </section>
@@ -235,37 +248,41 @@
   <!-- ==================== DEMO STATS ==================== -->
   <section id="demo">
     <div class="inner reveal">
-      <p class="section-label">Pilot Run Results</p>
-      <h3 class="section-title">Demo Run Stats</h3>
-      <p class="section-body">Numbers from the first end-to-end pipeline run, producing a complete ACM sigconf paper on HSLS:09 college-enrollment prediction.</p>
+      <p class="section-label">Measured Results</p>
+      <h3 class="section-title">What It Actually Produces</h3>
+      <p class="section-body">Fifteen complete papers have been generated and scored through the calibrated review gate. Every study type has at least one paper that clears its venue's threshold. Scores span <strong>3.7 to 7.5</strong> — the low end is reported here for the same reason it is reported in the papers themselves.</p>
 
       <div class="demo-grid">
         <div class="demo-stat-card">
-          <div class="demo-stat-val">7/10</div>
-          <div class="demo-stat-label">Critic Quality Score</div>
+          <div class="demo-stat-val">15</div>
+          <div class="demo-stat-label">Papers Generated &amp; Scored</div>
         </div>
         <div class="demo-stat-card">
-          <div class="demo-stat-val">2</div>
-          <div class="demo-stat-label">Revision Cycles</div>
+          <div class="demo-stat-val">7.5</div>
+          <div class="demo-stat-label">Best LSAR Score (of 10)</div>
         </div>
         <div class="demo-stat-card">
-          <div class="demo-stat-val">67 min</div>
-          <div class="demo-stat-label">Total Pipeline Runtime</div>
+          <div class="demo-stat-val">30–60 min</div>
+          <div class="demo-stat-label">Runtime Per Paper</div>
         </div>
         <div class="demo-stat-card">
-          <div class="demo-stat-val">$7.57</div>
-          <div class="demo-stat-label">API Cost (vs $5 target)</div>
+          <div class="demo-stat-val">$0.146</div>
+          <div class="demo-stat-label">Measured Cost Per Paper</div>
         </div>
       </div>
+
+      <p class="section-body" style="margin-top:28px;">
+        That cost is measured, not estimated: one fully instrumented run made <strong>84 LLM calls</strong> — $0.091 for the six-agent pipeline and $0.055 for six sampled LSAR reviews. <strong>81% of input tokens were prompt-cache hits</strong>, billed roughly ten times lower, which is the dominant lever and one that summed token counts cannot see. An earlier figure on this page quoted several dollars per paper; it came from a hardcoded rate constant rather than a measurement, and it was wrong by two orders of magnitude.
+      </p>
     </div>
   </section>
 
   <!-- ==================== LSAR ==================== -->
   <section id="lsar">
     <div class="inner reveal">
-      <p class="section-label">Companion Tool</p>
+      <p class="section-label">Companion Tool &nbsp;·&nbsp; v0.4</p>
       <h3 class="section-title">LSAR &mdash; Learning Science Auto-Reviewer</h3>
-      <p class="section-body">Inspired by <a href="https://paperreview.ai/tech-overview" target="_blank" rel="noopener noreferrer">PaperReview.ai</a>, LSAR is an automated, agentic paper reviewer designed for learning science conferences. It evaluates manuscripts across <strong>8 quality dimensions</strong> and supports <strong>4 major venues</strong> — creating a generate-then-review feedback loop with EDM-ARS.</p>
+      <p class="section-body">Inspired by <a href="https://paperreview.ai/tech-overview" target="_blank" rel="noopener noreferrer">PaperReview.ai</a>, LSAR is an automated, agentic paper reviewer for learning science venues. A six-stage pipeline ingests a PDF, identifies the venue, retrieves related work, and produces a structured review across <strong>8 quality dimensions</strong> for <strong>12 venues</strong> — four conferences and eight journals.</p>
 
       <div class="lsar-dims-grid">
         <div class="lsar-dim-card">
@@ -315,6 +332,24 @@
         <span class="lsar-venue-tag">EDM</span>
         <span class="lsar-venue-tag">L@S</span>
         <span class="lsar-venue-tag">LAK</span>
+        <span class="lsar-venue-tag">AERA Open</span>
+        <span class="lsar-venue-tag">JEDM</span>
+        <span class="lsar-venue-tag">JLA</span>
+        <span class="lsar-venue-tag">JEBS</span>
+        <span class="lsar-venue-tag">JEM</span>
+        <span class="lsar-venue-tag">JREE</span>
+        <span class="lsar-venue-tag">MBR</span>
+        <span class="lsar-venue-tag">Psychometrika</span>
+      </div>
+
+      <div class="lsar-loop-callout" style="margin-top:32px;">
+        <div class="lsar-loop-icon">📏</div>
+        <p><strong>Calibrated thresholds.</strong> A raw review score means little on its own — nothing anchors &ldquo;6.5&rdquo; to any real standard. LSAR reviews papers a venue <em>actually published</em> and takes the 25th percentile of their scores. A submission below that sits below the weakest quartile of what the venue accepted. Current gates: <strong>EDM 6.3</strong> (15 anchors), <strong>AERA Open 6.6</strong> (11), <strong>JEDM 5.15</strong> (10), <strong>JLA 5.4</strong> (9).</p>
+      </div>
+
+      <div class="lsar-loop-callout" style="margin-top:16px;">
+        <div class="lsar-loop-icon">⚠️</div>
+        <p><strong>And what those numbers cannot do.</strong> Measured test&ndash;retest deviation is <strong>1.9 points</strong>, so a single review is a noisy instrument and borderline cases are sampled three times and taken at the median. Anchor corpora run 9&ndash;15 papers per venue: these are working thresholds, not population parameters. A gate is a triage signal for authors, never an acceptance decision.</p>
       </div>
 
       <div class="lsar-features">
@@ -329,6 +364,10 @@
         <div class="lsar-feature">
           <div class="lsar-feature-icon">📄</div>
           <p><strong>Multiple Formats</strong> — generates reviews in Markdown, JSON, and PDF reports with modular pipeline stages</p>
+        </div>
+        <div class="lsar-feature">
+          <div class="lsar-feature-icon">🩺</div>
+          <p><strong>Review Health Checks</strong> — a truncated review is rejected rather than scored. 21% of reviews were once cut off between Strengths and Weaknesses, keeping the praise and losing the criticism, and scored <strong>+0.83 too high</strong> as a result. Truncation is now a hard error at three layers.</p>
         </div>
       </div>
 
@@ -404,38 +443,51 @@
         <div class="tech-group-title">Core Pipeline</div>
         <div class="tech-tags">
           <span class="tech-tag accent">Python 3.11</span>
-          <span class="tech-tag accent">Anthropic API</span>
-          <span class="tech-tag">Claude Sonnet</span>
-          <span class="tech-tag">Claude Opus (Critic)</span>
-          <span class="tech-tag">Docker</span>
+          <span class="tech-tag accent">DeepSeek-v4-pro</span>
+          <span class="tech-tag">Anthropic / OpenAI / MiniMax</span>
+          <span class="tech-tag">Docker Sandbox</span>
           <span class="tech-tag">PyYAML</span>
         </div>
       </div>
       <div>
-        <div class="tech-group-title">ML & Analysis</div>
+        <div class="tech-group-title">Prediction &amp; Causal</div>
         <div class="tech-tags">
           <span class="tech-tag">scikit-learn</span>
           <span class="tech-tag">XGBoost</span>
           <span class="tech-tag">SHAP</span>
+          <span class="tech-tag">causal forests</span>
+          <span class="tech-tag">AIPW / TMLE</span>
           <span class="tech-tag">pandas</span>
-          <span class="tech-tag">matplotlib</span>
-          <span class="tech-tag">seaborn</span>
         </div>
       </div>
       <div>
-        <div class="tech-group-title">Data & Literature</div>
+        <div class="tech-group-title">Psychometrics</div>
         <div class="tech-tags">
-          <span class="tech-tag accent">HSLS:09 Dataset</span>
-          <span class="tech-tag">Semantic Scholar API</span>
-          <span class="tech-tag">95-var Tier 1 Registry</span>
+          <span class="tech-tag accent">R bridge</span>
+          <span class="tech-tag">IRT / GRM</span>
+          <span class="tech-tag">measurement invariance</span>
+          <span class="tech-tag">DIF</span>
+          <span class="tech-tag">DINA / G-DINA</span>
         </div>
       </div>
       <div>
-        <div class="tech-group-title">Output</div>
+        <div class="tech-group-title">Data &amp; Literature</div>
+        <div class="tech-tags">
+          <span class="tech-tag accent">HSLS:09</span>
+          <span class="tech-tag accent">ELS:2002</span>
+          <span class="tech-tag accent">ASSISTments</span>
+          <span class="tech-tag">ELS&times;HSLS panel</span>
+          <span class="tech-tag">Semantic Scholar + arXiv</span>
+        </div>
+      </div>
+      <div>
+        <div class="tech-group-title">Output &amp; Verification</div>
         <div class="tech-tags">
           <span class="tech-tag accent">ACM sigconf LaTeX</span>
-          <span class="tech-tag">Template-Based Generation</span>
-          <span class="tech-tag">SHAP Figures</span>
+          <span class="tech-tag accent">APA-7 journal</span>
+          <span class="tech-tag">numeric reconciliation</span>
+          <span class="tech-tag">calibrated LSAR gate</span>
+          <span class="tech-tag">token metering</span>
         </div>
       </div>
     </div>
@@ -445,79 +497,63 @@
   <section id="roadmap">
     <div class="inner reveal">
       <p class="section-label">Scope & Roadmap</p>
-      <h3 class="section-title">v1.2 &amp; Beyond</h3>
-      <p class="section-body">The current release targets prediction tasks on HSLS:09 with six major quality improvements in v1.2. A multi-phase roadmap will expand EDM-ARS into a full research automation platform for educational data science.</p>
+      <h3 class="section-title">v5 &amp; Beyond</h3>
+      <p class="section-body">Every phase on the original roadmap — polymorphism, findings memory, causal inference, multi-dataset support — has shipped. The current release spans five study types across four datasets, with the controlled human evaluation now in progress.</p>
 
       <div class="roadmap-grid">
         <div>
-          <div class="roadmap-col-label done">✅ &nbsp;v1.2 — Completed</div>
+          <div class="roadmap-col-label done">✅ &nbsp;v5 &mdash; Delivered</div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Prediction Pipeline</strong> — end-to-end ML prediction workflow on HSLS:09</div>
+            <div class="roadmap-text"><strong>Five Study Types</strong> &mdash; predictive modeling, three causal-inference designs (selection-on-observables, individualized treatment regimes, difference-in-differences) and psychometrics</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Self-Healing Architecture</strong> — contract validation, phased Analyst execution, error taxonomy &amp; auto-patching</div>
+            <div class="roadmap-text"><strong>Ten Certified Estimators</strong> &mdash; each validated against synthetic data with a known true effect before being allowed near a real dataset</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Docker Sandbox</strong> — isolated code execution with subprocess fallback</div>
+            <div class="roadmap-text"><strong>Four Curated Datasets</strong> &mdash; HSLS:09, ELS:2002, ASSISTments 2009&ndash;10 and a constructed ELS&times;HSLS cross-cohort panel, each with its own registry and quirks</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>LaTeX Template System</strong> — fixed ACM skeleton with <code>%%PLACEHOLDER%%</code> markers</div>
+            <div class="roadmap-text"><strong>Skill-Based Architecture</strong> &mdash; 70 composable skills across four layers, matched at runtime and injected per agent &mdash; capabilities are added as skills, not as longer prompts</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Checkpoint &amp; Resume</strong> — pipeline state persisted after every stage</div>
+            <div class="roadmap-text"><strong>Calibrated Review Gate</strong> &mdash; thresholds set at the 25th percentile of papers each venue actually published, with median-of-three sampling for borderline verdicts</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Outline-First Paper Generation</strong> — OutlineAgent creates adaptive outlines before writing</div>
+            <div class="roadmap-text"><strong>Deterministic Honesty Guards</strong> &mdash; numeric reconciliation against analysis artifacts, unverified-claim flagging, and review-health checks that reject a truncated review rather than scoring it</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Template Preamble Protection</strong> — prevents LLM outputs from corrupting ACM LaTeX formatting</div>
+            <div class="roadmap-text"><strong>Measured Token Accounting</strong> &mdash; per-call prompt / completion / cached token counts with rates in configuration, so past runs re-price without re-running</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Model Quality Gate</strong> — AUC &ge; 0.60 / R&sup2; &ge; 0.05 thresholds before SHAP computation</div>
-          </div>
-          <div class="roadmap-item">
-            <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Multilevel Analysis</strong> — school clustering detection and intraclass correlation for nested data</div>
-          </div>
-          <div class="roadmap-item">
-            <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Gap-Driven Research Questions</strong> — strengthened novelty requirements and theoretical motivation</div>
-          </div>
-          <div class="roadmap-item">
-            <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Sensitivity Analysis</strong> — drop-and-retrain protocols for high-missingness variables</div>
+            <div class="roadmap-text"><strong>Open Source Release</strong> &mdash; EDM-ARS and LSAR both published, runnable from a clean checkout, with their test suites green</div>
           </div>
         </div>
 
         <div>
-          <div class="roadmap-col-label next">🔭 &nbsp;Future Roadmap</div>
+          <div class="roadmap-col-label next">🔭 &nbsp;Next</div>
           <div class="roadmap-item">
             <div class="roadmap-dot next"></div>
-            <div class="roadmap-text"><strong>Phase 1 — Polymorphism Refactor</strong> — extract <code>TaskTemplate</code> &amp; <code>DatasetAdapter</code> abstract base classes; decouple pipeline from HSLS:09 specifics</div>
+            <div class="roadmap-text"><strong>Controlled Evaluation</strong> &mdash; blind human review comparing EDM-ARS output against other automated research systems on matched topics &mdash; in progress</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot next"></div>
-            <div class="roadmap-text"><strong>Phase 2 — Findings Memory &amp; Multi-Branch Ideation</strong> — persistent <code>FindingsMemory</code> store across runs; ProblemFormulator generates N diverse candidate specs with novelty scoring</div>
+            <div class="roadmap-text"><strong>Wider Venue Calibration</strong> &mdash; anchor corpora for the eight venues that currently have review criteria but no calibrated threshold</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot next"></div>
-            <div class="roadmap-text"><strong>Phase 3 — Causal Inference</strong> — propensity score matching, IPW, TMLE, heterogeneous treatment effects, and optimal treatment regimes via <code>econml</code> / <code>dowhy</code></div>
+            <div class="roadmap-text"><strong>Additional Datasets</strong> &mdash; PISA 2022 (plausible values) and ECLS-K, extending the registry approach to new survey designs</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot next"></div>
-            <div class="roadmap-text"><strong>Phase 4 — Multi-Dataset &amp; Transfer Learning</strong> — dataset adapters for ELS:2002, PISA 2022, ASSISTments; cross-population and cross-wave transfer experiments</div>
-          </div>
-          <div class="roadmap-item">
-            <div class="roadmap-dot next"></div>
-            <div class="roadmap-text"><strong>Phase 5 — Controlled Human Evaluation</strong> — blinded comparison of EDM-ARS papers vs. matched human-authored papers on quality, correctness, and efficiency metrics</div>
+            <div class="roadmap-text"><strong>Reproducibility Packaging</strong> &mdash; release the locked specifications alongside published results so any run can be reproduced end to end</div>
           </div>
         </div>
       </div>
