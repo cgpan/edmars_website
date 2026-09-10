@@ -64,9 +64,11 @@ nav {
 /* ── HERO ── */
 #hero {
   position: relative;
-  height: 100vh;
-  min-height: 640px;
+  min-height: 100vh;
   display: flex; align-items: center; justify-content: center;
+  /* top clears the fixed nav; bottom reserves the absolutely-positioned stats row
+     so the hero grows instead of colliding on short viewports */
+  padding: 96px 0 132px;
   overflow: hidden;
   text-align: center;
 }
@@ -147,9 +149,61 @@ h1 span { color: var(--mars); }
   border: 1px solid var(--border);
 }
 .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+/* ── HERO: NEXT-GENERATION NOTICE ── */
+.hero-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 860px;
+  margin: 38px auto 0;
+  padding: 18px 26px;
+  border: 1px solid rgba(232,160,74,0.32);
+  background: linear-gradient(90deg, rgba(232,160,74,0.11), rgba(232,160,74,0.035));
+  border-radius: 5px;
+  text-align: left;
+}
+.hero-next-flag {
+  display: inline-flex; align-items: center; gap: 9px;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  white-space: nowrap;
+}
+.hero-next-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: qmars-pulse 2.4s ease-out infinite;
+}
+@keyframes qmars-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(232,160,74,0.55); }
+  70%  { box-shadow: 0 0 0 9px rgba(232,160,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(232,160,74,0); }
+}
+.hero-next-body {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-mid);
+}
+.hero-next-body strong {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--amber);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-next-dot { animation: none; }
+}
 .hero-stats {
   position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 48px; z-index: 2;
+  flex-wrap: wrap; justify-content: center;
+  width: 100%; padding: 0 24px;
 }
 .hero-stat {
   text-align: center;
@@ -810,5 +864,20 @@ footer {
   .lsar-features { grid-template-columns: 1fr; }
   .lsar-venues { flex-wrap: wrap; justify-content: center; }
   .pipeline-main-flow::after { display: none; }
-  .hero-stats { gap: 24px; }
+  /* stats join the normal flow so they can never collide with the hero content */
+  #hero { padding: 96px 0 48px; flex-direction: column; }
+  .hero-stats {
+    position: static;
+    transform: none;
+    margin-top: 36px;
+    gap: 22px 32px;
+  }
+  .hero-next {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 16px 18px;
+  }
+  .hero-next-body { font-size: 15px; }
 }
