@@ -109,78 +109,72 @@
     <div class="inner reveal">
       <p class="section-label">Architecture</p>
       <h3 class="section-title">Six-Agent Pipeline</h3>
+      <p class="section-body">The dynamic graph below demonstrates our architecture and its information flow. It replays a real EDM-ARS run.</p>
 
-      <div class="pipeline-diagram">
+      <div class="rp" id="replay">
 
-        <!-- Main linear flow: agents 1–4 -->
-        <div class="pipeline-main-flow">
-
-          <div class="p-step">
-            <div class="p-node">
-              🔍
-              <span class="p-node-num">1</span>
-            </div>
-            <div class="p-name">ProblemFormulator</div>
-            <div class="p-desc">Searches Semantic Scholar, scopes the research question &amp; hypothesis</div>
+        <div class="rp-transport">
+          <div class="rp-controls">
+            <button class="btn btn-primary rp-btn" id="rp-replay" type="button">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.6 3.1A4.3 4.3 0 1 0 10.3 6.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10.6 0.9v3.4H7.2z" fill="currentColor"/></svg>
+              <span>Replay run</span>
+            </button>
+            <button class="btn btn-outline rp-btn" id="rp-toggle" type="button" disabled>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z" fill="currentColor"/></svg>
+              <span>Resume</span>
+            </button>
+            <button class="btn btn-outline rp-btn" id="rp-end" type="button">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 1.2v9.6L7.7 6zM8.6 1.2h2.2v9.6H8.6z" fill="currentColor"/></svg>
+              <span>Jump to end</span>
+            </button>
           </div>
-
-          <div class="p-step">
-            <div class="p-node">
-              🛠
-              <span class="p-node-num">2</span>
-            </div>
-            <div class="p-name">DataEngineer</div>
-            <div class="p-desc">Cleans features, outputs <code>test_protected.csv</code> with pre-encoding subgroup labels for fairness analysis</div>
+          <div class="rp-speed">
+            <label class="rp-speed-lab" for="rp-speed">Speed</label>
+            <input type="range" id="rp-speed" min="0" max="4" step="1" value="1" />
+            <output id="rp-speed-out" for="rp-speed">30× · ≈ 1 min</output>
           </div>
-
-          <div class="p-step">
-            <div class="p-node">
-              📊
-              <span class="p-node-num">3</span>
-            </div>
-            <div class="p-name">Analyst</div>
-            <div class="p-desc">Runs the battery for the study type &mdash; ML models with SHAP and subgroup fairness, causal estimators with balance and overlap diagnostics, or IRT and invariance models via the R bridge</div>
-          </div>
-
-          <div class="p-step">
-            <div class="p-node">
-              📝
-              <span class="p-node-num">5</span>
-            </div>
-            <div class="p-name">OutlineAgent</div>
-            <div class="p-desc">Creates adaptive paper outlines with section-level planning, adjusting structure based on actual results</div>
-          </div>
-
-          <div class="p-step">
-            <div class="p-node">
-              ✍️
-              <span class="p-node-num">6</span>
-            </div>
-            <div class="p-name">Writer</div>
-            <div class="p-desc">Fills structured results into ACM sigconf LaTeX template with preamble protection — template-based, never free-form</div>
-          </div>
-
-        </div><!-- /pipeline-main-flow -->
-
-        <!-- Critic — separate row, reviews ALL agents -->
-        <div class="critic-row">
-          <div class="critic-connects" aria-hidden="true">
-            <div class="critic-line"></div>
-            <div class="critic-arrow-down"></div>
-          </div>
-          <div class="critic-card">
-            <span class="critic-badge">⚖️ &nbsp;Agent 4 · Gatekeeper</span>
-            <div class="critic-name">Critic</div>
-            <div class="critic-desc">Reviews <em>all</em> prior agents' outputs for methodological soundness.<br>Issues PASS / REVISE / ABORT verdicts.</div>
-            <div class="critic-model">claude-opus — highest-tier model</div>
-          </div>
-          <div class="revision-loop">
-            <div class="revision-loop-icon">🔄</div>
-            <p><strong>Revision loop</strong> — on REVISE, targeted instructions are routed back to ProblemFormulator, DataEngineer, Analyst, or OutlineAgent selectively. Up to <strong>2 cycles</strong> before the Writer is unblocked regardless.</p>
+          <div class="rp-status">
+            <span class="rp-pill" id="rp-pill" data-kind="done">Completed</span>
+            <span class="rp-clock" title="Wall-clock time of the run, UTC"><span id="rp-clock">18:22:41</span><span class="rp-elapsed" id="rp-elapsed">+29:33</span></span>
           </div>
         </div>
 
-      </div><!-- /pipeline-diagram -->
+        <div class="rp-panel">
+          <header>
+            <span class="rp-eyebrow">Agents, orchestrator and the resources they reach</span>
+            <span class="rp-eyebrow rp-dim" id="rp-stage">run complete</span>
+          </header>
+          <div class="rp-graph-scroll">
+            <svg id="rp-graph" viewBox="0 0 966 384" role="img"
+                 aria-label="Diagram of the EDM-ARS pipeline: five agents above a central orchestrator rail, with the external resources they reach above them and orchestrator-only steps below."></svg>
+          </div>
+          <p class="rp-pan-hint">Swipe sideways to see the whole diagram.</p>
+          <div class="rp-caption">
+            <div class="rp-cap-hd"><span class="rp-cap-art" id="rp-cap-art">run complete</span><span class="rp-cap-route" id="rp-cap-route"></span></div>
+            <p class="rp-cap-note" id="rp-cap-note">Press Replay run to watch the 29-minute run compressed into about a minute, or drag the trace below to scrub.</p>
+          </div>
+        </div>
+
+        <div class="rp-panel">
+          <header>
+            <span class="rp-eyebrow">Wall-clock trace · 2026-08-29 17:53:08 → 18:22:41 UTC</span>
+            <span class="rp-eyebrow rp-dim">click or drag to scrub</span>
+          </header>
+          <div class="rp-tl" id="rp-tl" role="slider" tabindex="0"
+               aria-label="Replay position" aria-valuemin="0" aria-valuemax="1773" aria-valuenow="1773">
+            <svg id="rp-timeline" aria-hidden="true"></svg>
+          </div>
+          <div class="rp-legend">
+            <span class="rp-key"><i class="k-work"></i>agent working</span>
+            <span class="rp-key"><i class="k-revise"></i>Critic &rarr; REVISE</span>
+            <span class="rp-key"><i class="k-pass"></i>Critic &rarr; PASS</span>
+            <span class="rp-key"><i class="k-mech"></i>LaTeX compile</span>
+            <span class="rp-key"><i class="k-tick"></i>LLM call returned &middot; 21 calls, bar height = tokens</span>
+          </div>
+          <p class="rp-foot">Hand-offs recorded in the same second are staggered by a few seconds so the packets can be told apart; every clock time shown is as recorded.</p>
+        </div>
+
+      </div>
     </div>
   </section>
 
@@ -619,6 +613,9 @@
       <a href="papers/edmars_tech_report_v2.pdf" aria-label="Read the technical report">Paper</a>
     </div>
   </footer>
+
+  <!-- Architecture run replay -->
+  <script src="replay.js"></script>
 
   <div class="visitor-map">
     <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=WaY7B-DOz4UKe0AudlVCfZ2S67u4ebs9T7ZNI8mF1c0&cl=ffffff&w=300"></script>
