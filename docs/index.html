@@ -5,11 +5,11 @@
   <meta name="google-site-verification" content="f1SOW2rlBn2OZ2wEit5apbfDKtJXCdaw0CN22K308r4" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EDM-ARS &amp; LSAR: Educational Data Mining Research Tools</title>
-  <meta name="description" content="EDM-ARS v6 automates empirical educational data mining research across prediction, causal inference, treatment rules, and psychometrics from public CSV or SPSS data to a verified LaTeX manuscript, paired with LSAR peer review across 8 dimensions and 12 venues." />
+  <meta name="description" content="EDM-ARS v7 automates empirical educational data mining research and methodological simulation studies across Claude 5.5, DeepSeek Flash, and Gemini 2.5 from raw data to a verified LaTeX manuscript, paired with LSAR peer review across 8 dimensions and 12 venues." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
 
@@ -22,8 +22,9 @@
       <li><a href="#capabilities">Features</a></li>
       <li><a href="#demo">Benchmarks</a></li>
       <li><a href="#lsar">LSAR</a></li>
-      <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#papers">Papers</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#history">History</a></li>
     </ul>
   </nav>
 
@@ -32,12 +33,12 @@
     <canvas id="mars-canvas" aria-hidden="true"></canvas>
     <div class="hero-vignette"></div>
     <div class="hero-content">
-      <p class="hero-badge">🪐 EDM-ARS &nbsp;·&nbsp; v6 · Open Source</p>
+      <p class="hero-badge">🪐 EDM-ARS &nbsp;·&nbsp; v7 · Open Source</p>
       <h1>Educational Data Mining<br><span>Automated</span> Research System</h1>
-      <p class="tagline">Turns a public dataset and a research question into a verified LaTeX paper, then grades it against published venue anchors.</p>
+      <p class="tagline">Turns a public dataset or simulation protocol into a verified LaTeX paper, then grades it against published venue anchors.</p>
       <div class="hero-buttons">
         <a class="btn btn-primary" href="#pipeline">System Architecture</a>
-        <a class="btn btn-outline" href="#capabilities">v6 Capabilities</a>
+        <a class="btn btn-outline" href="#capabilities">v7 Capabilities</a>
         <a class="btn btn-outline" href="https://github.com/cgpan/edm-ars-public" target="_blank" rel="noopener">Source Code</a>
         <a class="btn btn-outline" href="#lsar">Meet LSAR</a>
       </div>
@@ -49,7 +50,7 @@
     </div>
     <div class="hero-stats">
       <div class="hero-stat">
-        <div class="hero-stat-val">5</div>
+        <div class="hero-stat-val">6</div>
         <div class="hero-stat-label">Study Types</div>
       </div>
       <div class="hero-stat">
@@ -57,12 +58,12 @@
         <div class="hero-stat-label">Composable Skills</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val">18-46 min</div>
-        <div class="hero-stat-label">Off-Peak Runtime</div>
+        <div class="hero-stat-val">~$0.19</div>
+        <div class="hero-stat-label">DeepSeek Flash Cost</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val">~$0.17</div>
-        <div class="hero-stat-label">Median Paper Cost</div>
+        <div class="hero-stat-val">~$1.70</div>
+        <div class="hero-stat-label">Claude 5.5 Cost</div>
       </div>
     </div>
   </section>
@@ -72,29 +73,29 @@
     <p class="section-label">Overview</p>
     <h3 class="section-title">What It Does</h3>
     <p class="section-body">
-      Inspired by <a href="https://analemma.ai/blog/introducing-fars/" target="_blank" rel="noopener noreferrer">FARS</a>, EDM-ARS automates empirical education research from raw data to a compiled ACM <em>sigconf</em> or APA-7 LaTeX manuscript. Version 6 covers predictive modeling, three causal designs (selection on observables, individualized treatment rules, difference-in-differences), and R-bridged psychometrics across curated surveys (<strong>HSLS:09</strong>, <strong>ELS:2002</strong>, <strong>ASSISTments</strong>) and newly onboarded SPSS or CSV datasets (verified on <strong>PISA 2022</strong> and <strong>TIMSS 2023</strong>).
+      Inspired by <a href="https://analemma.ai/blog/introducing-fars/" target="_blank" rel="noopener noreferrer">FARS</a>, EDM-ARS automates empirical education research and methodological simulation studies from raw data to a compiled ACM <em>sigconf</em> or APA-7 LaTeX manuscript. Version 7 routes stages across <strong>Claude 5.5</strong>, <strong>DeepSeek Flash</strong>, and <strong>Gemini 2.5</strong>, covering predictive modeling, causal inference (selection on observables, individualized treatment rules, difference-in-differences), R-bridged psychometrics, and preregistered Monte Carlo comparisons across curated surveys (<strong>HSLS:09</strong>, <strong>ELS:2002</strong>, <strong>ASSISTments</strong>) and newly onboarded SPSS or CSV datasets (verified on <strong>PISA 2022</strong> and <strong>TIMSS 2023</strong>).
     </p>
 
     <div class="about-grid">
       <div class="about-item">
-        <div class="about-item-icon">🎓</div>
-        <h4>Curated &amp; Onboarded Surveys</h4>
-        <p>Ships with three-tier variable registries and an onboarding stage that extracts SPSS metadata and checks survey-design claims against documentation.</p>
+        <div class="about-item-icon">🧭</div>
+        <h4>Multi-Model Routing</h4>
+        <p>Assigns each pipeline stage to Claude 5.5, vision-capable DeepSeek Flash, or Gemini 2.5 with prompt caching to balance cost and reasoning depth.</p>
       </div>
       <div class="about-item">
-        <div class="about-item-icon">🧩</div>
-        <h4>78 Composable Skills</h4>
-        <p>Matches domain, statistical, figure, and writing rules per stage, substituting dataset-neutral guidance on newly onboarded surveys.</p>
+        <div class="about-item-icon">📊</div>
+        <h4>Display-First &amp; Claim Locks</h4>
+        <p>Builds and visually audits tables and figures before writing prose, then binds every reported number, denominator, and claim to saved outputs.</p>
+      </div>
+      <div class="about-item">
+        <div class="about-item-icon">🛡️</div>
+        <h4>Adversarial Review &amp; PDF Repair</h4>
+        <p>Screens research designs before execution, runs parallel methodological and substantive critique, and audits and repairs the compiled PDF.</p>
       </div>
       <div class="about-item">
         <div class="about-item-icon">🔬</div>
-        <h4>Deterministic Engine</h4>
-        <p>Runs causal, treatment-rule, and psychometric estimators in certified host code after full-rank matrix and sample-count guards.</p>
-      </div>
-      <div class="about-item">
-        <div class="about-item-icon">🛑</div>
-        <h4>Code-Built Numbers &amp; Displays</h4>
-        <p>Binds prose statistics through typed <code>\val{}</code> macros and generates tables and figures directly from saved analysis outputs.</p>
+        <h4>Curated Surveys &amp; Simulation</h4>
+        <p>Combines 78 composable skills, SPSS/CSV onboarding, certified statistical estimators, and preregistered Monte Carlo simulation workflows.</p>
       </div>
     </div>
   </section>
@@ -105,8 +106,8 @@
   <section id="pipeline">
     <div class="inner reveal">
       <p class="section-label">Architecture</p>
-      <h3 class="section-title">Twelve-State Orchestrator &amp; Six Agents</h3>
-      <p class="section-body">A deterministic state machine coordinates six agents, LaTeX assembly, and fail-closed verification checks. Replay a recorded 29-minute HSLS:09 run below.</p>
+      <h3 class="section-title">Twelve-State Orchestrator &amp; Specialized Agents</h3>
+      <p class="section-body">A deterministic state machine coordinates framing, pre-run design review, data preparation, certified analysis, parallel critique, Display-First drafting, and post-compile PDF verification. Replay a recorded 29-minute HSLS:09 run below.</p>
 
       <div class="rp" id="replay">
 
@@ -184,49 +185,49 @@
 
     <div class="caps-grid">
       <div class="cap-card">
-        <div class="cap-icon">🤖</div>
-        <p class="cap-stat">6-Agent State Machine</p>
-        <p class="cap-desc">Per-stage routing across DeepSeek, Claude, OpenAI, and MiniMax with resumable checkpoints and a one-page run outcome summary.</p>
-      </div>
-      <div class="cap-card">
-        <div class="cap-icon">🗂️</div>
-        <p class="cap-stat">Survey Onboarding <span class="cap-new">v6</span></p>
-        <p class="cap-desc">Reads SPSS (<code>.sav</code>, <code>.zsav</code>) and CSV files with technical documentation to build run-scoped registries and refuse invalid designs early.</p>
-      </div>
-      <div class="cap-card">
-        <div class="cap-icon">⚙️</div>
-        <p class="cap-stat">Deterministic Engine <span class="cap-new">v6</span></p>
-        <p class="cap-desc">Executes interacted regression, PSM, IPW, AIPW, causal forests, policy trees, and R psychometrics under rank and sample-count checks.</p>
-      </div>
-      <div class="cap-card">
-        <div class="cap-icon">🧾</div>
-        <p class="cap-stat">Typed <code>\val{}</code> Macros <span class="cap-new">v6</span></p>
-        <p class="cap-desc">Every prose statistic binds a path-keyed LaTeX macro backed by a typed fact sheet tracking role, split, population, and bounds.</p>
+        <div class="cap-icon">🧭</div>
+        <p class="cap-stat">Multi-Model Routing <span class="cap-new">v7</span></p>
+        <p class="cap-desc">Routes stages independently across Claude 5.5, DeepSeek Flash, and Gemini 2.5 with prompt caching, section-split writing, and checkpoints.</p>
       </div>
       <div class="cap-card">
         <div class="cap-icon">📊</div>
-        <p class="cap-stat">Code-Built Displays <span class="cap-new">v6</span></p>
-        <p class="cap-desc">Generates <code>booktabs</code> tables and figures directly from saved results, with sideways table fitting and APA-7 font and collision audits.</p>
+        <p class="cap-stat">Display-First &amp; Vision <span class="cap-new">v7</span></p>
+        <p class="cap-desc">Builds and visually audits <code>booktabs</code> tables and APA-7 figures before drafting prose so the text matches the rendered displays.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-icon">📚</div>
-        <p class="cap-stat">Verified Citations <span class="cap-new">v6</span></p>
-        <p class="cap-desc">Resolves references across Semantic Scholar, arXiv, Crossref, and OpenAlex, checks age balance, and rewrites or drops unsupported citing sentences.</p>
+        <div class="cap-icon">🧾</div>
+        <p class="cap-stat">Claim Cards &amp; Typed <code>\val{}</code> <span class="cap-new">v7</span></p>
+        <p class="cap-desc">Binds every statistic to saved outputs and supplies per-section estimand, denominator, and scope constraints during drafting.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-icon">⚗️</div>
-        <p class="cap-stat">5 Study Families</p>
-        <p class="cap-desc">6-model prediction with calibrated SHAP and subgroup fairness, observational causal SOO, policy-tree ITR, cross-cohort DiD, and R psychometrics.</p>
+        <div class="cap-icon">🧠</div>
+        <p class="cap-stat">Adversarial Critique &amp; Probes <span class="cap-new">v7</span></p>
+        <p class="cap-desc">Screens study designs before execution, runs bounded robustness probes on anomalies, pairs parallel critics, and selects from three outlines.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🩹</div>
+        <p class="cap-stat">Post-Compile PDF Repair <span class="cap-new">v7</span></p>
+        <p class="cap-desc">Audits sections in-loop and checks the compiled PDF against saved artifacts, applying locked text repairs with rollback on compile errors.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🧪</div>
+        <p class="cap-stat">Monte Carlo Simulation <span class="cap-new">v7</span></p>
+        <p class="cap-desc">Executes preregistered ADEMP simulation comparisons and neutral estimator benchmarks paired with real-data applications.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🗂️</div>
+        <p class="cap-stat">Survey Onboarding</p>
+        <p class="cap-desc">Reads SPSS (<code>.sav</code>, <code>.zsav</code>) and CSV files with technical documentation to check survey-design claims and stop unsupported designs early.</p>
       </div>
       <div class="cap-card">
         <div class="cap-icon">🐳</div>
-        <p class="cap-stat">Docker Sandbox</p>
-        <p class="cap-desc">Runs generated data and analysis scripts in a network-disabled container, paired with a 10-check offline host self-test.</p>
+        <p class="cap-stat">Certified Engine &amp; Sandbox</p>
+        <p class="cap-desc">Runs prediction, causal, treatment-rule, and R psychometric estimators inside a network-disabled container with rank and sample guards.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-icon">💵</div>
-        <p class="cap-stat">Off-Peak Cost Guard <span class="cap-new">v6</span></p>
-        <p class="cap-desc">Cache-ordered prompt prefixes (&gt;70% Writer cache hits), UTC peak/off-peak pricing, and a hard $1.50 or 400-call per-run stop.</p>
+        <div class="cap-icon">📚</div>
+        <p class="cap-stat">Verified Citations &amp; Memory <span class="cap-new">v7</span></p>
+        <p class="cap-desc">Resolves references across Semantic Scholar, arXiv, Crossref, and OpenAlex, and records verified findings in a cross-run knowledge graph.</p>
       </div>
     </div>
   </section>
@@ -235,30 +236,30 @@
   <section id="demo">
     <div class="inner reveal">
       <p class="section-label">Measured Benchmarks</p>
-      <h3 class="section-title">What Version 6 Produces</h3>
-      <p class="section-body">Measured across a 45-cell off-peak evaluation batch spanning all five study families, plus unseen-dataset runs on PISA 2022 and TIMSS 2023.</p>
+      <h3 class="section-title">What Version 7 Produces</h3>
+      <p class="section-body">Measured across a multi-family evaluation suite spanning prediction, causal inference, treatment rules, psychometrics, and unseen TIMSS 2023 SPSS data, plus a preregistered Monte Carlo comparison study.</p>
 
       <div class="demo-grid">
         <div class="demo-stat-card">
-          <div class="demo-stat-val">~7,400</div>
+          <div class="demo-stat-val">10,000+</div>
           <div class="demo-stat-label">Offline Unit Tests</div>
         </div>
         <div class="demo-stat-card">
-          <div class="demo-stat-val">35 / 45</div>
-          <div class="demo-stat-label">Gate-Released Batch Papers</div>
+          <div class="demo-stat-val">100%</div>
+          <div class="demo-stat-label">V7 Suite Release Rate</div>
         </div>
         <div class="demo-stat-card">
-          <div class="demo-stat-val">18-46 min</div>
-          <div class="demo-stat-label">Off-Peak Runtime</div>
+          <div class="demo-stat-val">$0.19 / $1.70</div>
+          <div class="demo-stat-label">Flash vs. Claude Cost</div>
         </div>
         <div class="demo-stat-card">
-          <div class="demo-stat-val">~$0.17</div>
-          <div class="demo-stat-label">Median Paper Cost</div>
+          <div class="demo-stat-val">6.0 / 10</div>
+          <div class="demo-stat-label">New Study LSAR Score</div>
         </div>
       </div>
 
       <p class="section-body" style="margin-top:28px;">
-        Over 70% of Writer tokens came from prompt cache across 42,329 metered <code>deepseek-flash</code> calls (max batch cell: <strong>$0.25</strong>; <strong>0 display blocks</strong> across 143 figures and tables). An independent Claude Sonnet record audit certified 2 of 45 papers with zero prose-to-record slips, so outputs should be read as drafts checked against saved artifacts.
+        Across six empirical tracks including unseen TIMSS 2023 data, Version 7 reached <strong>100% release</strong> with zero critical verification failures at a median cost of <strong>$0.19/paper</strong> on DeepSeek Flash (cutting post-compile factual errors by 69%, reaching 50% zero-error drafts) and <strong>$1.70/paper</strong> on full-stack Claude 5.5 (median 1.0 audit error across 35&ndash;47 page drafts). Our first methodological simulation manuscript (<strong>Multilevel Fair CATE</strong>) passed independent zero-error audits on both Claude 5.5 and DeepSeek Flash and scored a calibrated 3-review LSAR median of <strong>6.0 / 10</strong> (above the AERA Open 25th-percentile anchor of 5.93). Empirical survey drafts should still be checked against saved artifacts.
       </p>
     </div>
   </section>
@@ -364,7 +365,7 @@
   <section class="section reveal" id="papers">
     <p class="section-label">Publications</p>
     <h3 class="section-title">Papers &amp; Reports</h3>
-    <p class="section-body">Technical report and sample HSLS:09 manuscripts generated by EDM-ARS, paired with verbatim LSAR review reports.</p>
+    <p class="section-body">Technical report and sample manuscripts generated by EDM-ARS, paired with verbatim LSAR review reports.</p>
 
     <div class="papers-grid">
 
@@ -376,6 +377,46 @@
         <h4 class="paper-title">EDM-ARS: A Domain-Specific Multi-Agent System for Automated Educational Data Mining Research</h4>
         <p class="paper-authors">Chenguang Pan, Zhou Zhang, Weixuan Xiao, Chengyuan Yao</p>
         <a class="paper-link" href="papers/edmars_tech_report_v2.pdf" target="_blank" rel="noopener">PDF &rarr;</a>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-meta">
+          <span class="paper-badge paper-badge-demo">Demo Paper · v7</span>
+          <span class="paper-badge paper-badge-review">LSAR 6.0</span>
+          <span class="paper-date">December 2026</span>
+        </div>
+        <h4 class="paper-title">Multilevel Fair CATE Estimators Under Cluster Confounding and Informative Cluster Size: A Neutral Comparison</h4>
+        <p class="paper-authors">EDM-ARS v7 (Simulation + ELS:2002) &middot; Target Venue: AERA Open</p>
+        <div class="paper-links">
+          <a class="paper-link" href="papers/demo_paper_06.pdf" target="_blank" rel="noopener">Paper PDF &rarr;</a>
+          <a class="paper-link paper-link-review" href="papers/demo_paper_06_LSAR_review.pdf" target="_blank" rel="noopener">LSAR Review &rarr;</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-meta">
+          <span class="paper-badge paper-badge-demo">Demo Paper · v7</span>
+          <span class="paper-badge paper-badge-review">LSAR 5.3</span>
+          <span class="paper-date">December 2026</span>
+        </div>
+        <h4 class="paper-title">Practical Equivalence of HSLS:09 Math Self-Efficacy and Utility Scales Across Sex and Socioeconomic Extremes</h4>
+        <p class="paper-authors">EDM-ARS v7 (Claude 5.5 · HSLS:09) &middot; Target Venue: AERA Open</p>
+        <div class="paper-links">
+          <a class="paper-link" href="papers/demo_paper_07.pdf" target="_blank" rel="noopener">Paper PDF &rarr;</a>
+          <a class="paper-link paper-link-review" href="papers/demo_paper_07_LSAR_review.pdf" target="_blank" rel="noopener">LSAR Review &rarr;</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-meta">
+          <span class="paper-badge paper-badge-demo">Demo Paper · v7</span>
+          <span class="paper-date">December 2026</span>
+        </div>
+        <h4 class="paper-title">High Reliability, Poor Structure: A Psychometric Audit of the TIMSS 2023 Students Confident in Mathematics Scale</h4>
+        <p class="paper-authors">EDM-ARS v7 (DeepSeek Flash · Unseen TIMSS 2023) &middot; Target Venue: AERA Open</p>
+        <div class="paper-links">
+          <a class="paper-link" href="papers/demo_paper_08.pdf" target="_blank" rel="noopener">Paper PDF &rarr;</a>
+        </div>
       </div>
 
       <div class="paper-card">
@@ -461,10 +502,10 @@
         <div class="tech-group-title">Core Pipeline</div>
         <div class="tech-tags">
           <span class="tech-tag accent">Python 3.11+</span>
-          <span class="tech-tag accent">deepseek-flash</span>
-          <span class="tech-tag">Claude / OpenAI / MiniMax</span>
-          <span class="tech-tag">Docker Sandbox (r4)</span>
-          <span class="tech-tag">RunGuard &amp; UTC Costing</span>
+          <span class="tech-tag accent">Claude 5.5</span>
+          <span class="tech-tag accent">DeepSeek Flash (Vision)</span>
+          <span class="tech-tag">Gemini 2.5</span>
+          <span class="tech-tag">Docker Sandbox</span>
         </div>
       </div>
       <div>
@@ -472,8 +513,8 @@
         <div class="tech-tags">
           <span class="tech-tag">scikit-learn</span>
           <span class="tech-tag">XGBoost &amp; SHAP</span>
-          <span class="tech-tag">interacted M1 / PSM / IPW</span>
-          <span class="tech-tag">AIPW &amp; causal forests</span>
+          <span class="tech-tag">PSM / IPW / AIPW</span>
+          <span class="tech-tag">causal forests</span>
           <span class="tech-tag">cross-fitted ITR</span>
         </div>
       </div>
@@ -491,7 +532,7 @@
         <div class="tech-group-title">Data &amp; Literature</div>
         <div class="tech-tags">
           <span class="tech-tag accent">HSLS:09 · ELS:2002 · ASSISTments</span>
-          <span class="tech-tag accent">pyreadstat (SPSS / CSV)</span>
+          <span class="tech-tag accent">SPSS / CSV onboarding</span>
           <span class="tech-tag">PISA 2022 &amp; TIMSS 2023</span>
           <span class="tech-tag">S2 · arXiv · Crossref · OpenAlex</span>
         </div>
@@ -500,18 +541,18 @@
         <div class="tech-group-title">Manuscript &amp; Verification</div>
         <div class="tech-tags">
           <span class="tech-tag accent">ACM sigconf &amp; APA-7</span>
-          <span class="tech-tag accent">typed \val{} &amp; fact sheet</span>
-          <span class="tech-tag">code-built tables &amp; figures</span>
-          <span class="tech-tag">sentence citation checks</span>
+          <span class="tech-tag accent">Display-First &amp; vision audit</span>
+          <span class="tech-tag">typed \val{} &amp; claim cards</span>
+          <span class="tech-tag">post-compile PDF repair</span>
         </div>
       </div>
       <div>
-        <div class="tech-group-title">Testing &amp; Phase 2</div>
+        <div class="tech-group-title">Testing &amp; Simulation</div>
         <div class="tech-tags">
-          <span class="tech-tag accent">~7,400 offline pytest checks</span>
-          <span class="tech-tag accent">10-check host self-test</span>
-          <span class="tech-tag">GapMemo gate</span>
-          <span class="tech-tag">SHA-256 frozen ADEMP</span>
+          <span class="tech-tag accent">10,000+ offline tests</span>
+          <span class="tech-tag accent">Monte Carlo ADEMP</span>
+          <span class="tech-tag">cross-run knowledge graph</span>
+          <span class="tech-tag">prompt caching &amp; cost guards</span>
         </div>
       </div>
     </div>
@@ -521,34 +562,34 @@
   <section id="roadmap">
     <div class="inner reveal">
       <p class="section-label">Scope &amp; Roadmap</p>
-      <h3 class="section-title">v6 &amp; Next</h3>
+      <h3 class="section-title">v7 &amp; Next</h3>
 
       <div class="roadmap-grid">
         <div>
-          <div class="roadmap-col-label done">✅ &nbsp;v6: Delivered</div>
+          <div class="roadmap-col-label done">✅ &nbsp;v7: Delivered</div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Five Study Families:</strong> prediction, causal SOO, policy-tree ITR, cross-cohort DiD, and R psychometrics</div>
+            <div class="roadmap-text"><strong>Multi-Model Routing &amp; Caching:</strong> per-stage routing across Claude 5.5, DeepSeek Flash, and Gemini 2.5</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Deterministic Engine &amp; Displays:</strong> certified host estimators alongside code-built tables and APA-7 figures</div>
+            <div class="roadmap-text"><strong>Display-First &amp; Claim Locks:</strong> pre-write table/figure vision audits paired with per-section claim constraints</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Unseen-Survey Onboarding:</strong> SPSS/CSV metadata extraction and doc-verified specs (PISA 2022, TIMSS 2023)</div>
+            <div class="roadmap-text"><strong>Adversarial Critique &amp; Probes:</strong> pre-run spec review, targeted robustness probes, parallel critics, and outline selection</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>78 Composable Skills:</strong> runtime stage matching with dataset-neutral text substitution</div>
+            <div class="roadmap-text"><strong>Post-Compile PDF Repair:</strong> automated PDF auditing and locked surgical repairs with compile-error rollback</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Typed <code>\val{}</code> &amp; Citation Fidelity:</strong> path-keyed macros, four-source reference verification, and whole-sentence rewrites</div>
+            <div class="roadmap-text"><strong>Methodological Simulation Track:</strong> preregistered Monte Carlo comparisons verified on multilevel fair CATE estimation</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot done"></div>
-            <div class="roadmap-text"><strong>Off-Peak Costing &amp; Phase 2 Protocols:</strong> ~$0.17 median runs, $1.50 RunGuard, frozen ADEMP schemas, and ~7,400 tests</div>
+            <div class="roadmap-text"><strong>Dataset Memory &amp; Knowledge Graph:</strong> reusable dataset profiles and verified cross-run findings memory</div>
           </div>
         </div>
 
@@ -556,11 +597,11 @@
           <div class="roadmap-col-label next">🔭 &nbsp;Next</div>
           <div class="roadmap-item">
             <div class="roadmap-dot next"></div>
-            <div class="roadmap-text"><strong>In-Run Semantic Verification:</strong> pre-release cross-model checks to catch prose-to-record reasoning slips</div>
+            <div class="roadmap-text"><strong>Native-PDF Multimodal Repair:</strong> visual page-level inspection inside the post-compile repair loop</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot next"></div>
-            <div class="roadmap-text"><strong>Phase 2 Simulation Engine:</strong> executing frozen ADEMP Monte Carlo protocols after human GapMemo sign-off</div>
+            <div class="roadmap-text"><strong>Expanded Simulation Benchmarks:</strong> neutral comparisons covering plausible values, conformal prediction, and longitudinal fairness</div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot next"></div>
@@ -571,6 +612,60 @@
             <div class="roadmap-text"><strong>QM-ARS &amp; 12-Venue Anchors:</strong> broader quantitative methodology studies and calibrated thresholds across all 12 venues</div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== UPDATE HISTORY ==================== -->
+  <section class="section reveal" id="history">
+    <p class="section-label">Changelog</p>
+    <h3 class="section-title">Update History</h3>
+    <p class="section-body">Major milestones across EDM-ARS and LSAR releases.</p>
+
+    <div class="history-list">
+      <div class="history-item is-latest">
+        <div class="history-meta">
+          <span class="history-date">December 16, 2026</span>
+          <span class="history-ver">v7.0</span>
+        </div>
+        <h4>Multi-Model Routing, Display-First Auditing &amp; Simulation Studies</h4>
+        <p>Added per-stage routing across Claude 5.5, vision-capable DeepSeek Flash, and Gemini 2.5; pre-write Display-First vision audits; per-section Claim Cards; adversarial spec review and parallel critique; post-compile PDF repair; cross-run knowledge graph; and three new v7 demo papers (simulation, HSLS:09 psychometrics, and unseen TIMSS 2023).</p>
+      </div>
+
+      <div class="history-item">
+        <div class="history-meta">
+          <span class="history-date">December 11, 2026</span>
+          <span class="history-ver">v6 · LSAR v0.5</span>
+        </div>
+        <h4>Deterministic Engine, Survey Onboarding &amp; Off-Peak Caching</h4>
+        <p>Introduced certified host statistical estimators, unseen SPSS/CSV survey onboarding (verified on PISA 2022 and TIMSS 2023), typed <code>\val{}</code> macros, code-built displays, 78 composable skills, four-source citation verification, and prompt caching (~$0.17 median cost).</p>
+      </div>
+
+      <div class="history-item">
+        <div class="history-meta">
+          <span class="history-date">September 2026</span>
+          <span class="history-ver">Site &amp; Demos</span>
+        </div>
+        <h4>Interactive Run Replay &amp; JEDM Demo Papers</h4>
+        <p>Replaced the static architecture diagram with a live 29-minute recorded HSLS:09 run replay, added three JEDM demo papers with verbatim LSAR review PDFs, and announced QM-ARS.</p>
+      </div>
+
+      <div class="history-item">
+        <div class="history-meta">
+          <span class="history-date">August 2026</span>
+          <span class="history-ver">v5</span>
+        </div>
+        <h4>Five Study Families &amp; Modular Skill Library</h4>
+        <p>Expanded beyond predictive modeling to observational causal inference, individualized treatment rules, cross-cohort difference-in-differences, and R-bridged psychometrics with layered deterministic checks.</p>
+      </div>
+
+      <div class="history-item">
+        <div class="history-meta">
+          <span class="history-date">March 2026</span>
+          <span class="history-ver">v1.0 &ndash; v1.2</span>
+        </div>
+        <h4>Initial Public Release of EDM-ARS &amp; LSAR</h4>
+        <p>Published the foundational EDM-ARS technical report, first automated HSLS:09 EDM manuscripts, and the LSAR automated peer-review companion tool across 8 dimensions and 12 venues.</p>
       </div>
     </div>
   </section>

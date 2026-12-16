@@ -685,6 +685,78 @@ h1 span { color: var(--mars); }
 }
 .roadmap-text strong { color: var(--text); font-weight: 600; }
 
+/* ── UPDATE HISTORY ── */
+.history-list {
+  margin-top: 40px;
+  border-left: 1px solid var(--border);
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.history-item {
+  position: relative;
+}
+.history-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--amber);
+}
+.history-item.is-latest::before {
+  background: var(--mars);
+  border-color: var(--mars);
+  box-shadow: 0 0 0 4px rgba(200, 69, 26, 0.22);
+}
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.history-date {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+.history-ver {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: var(--amber);
+  background: rgba(232, 160, 74, 0.1);
+  border: 1px solid rgba(232, 160, 74, 0.3);
+}
+.history-item.is-latest .history-ver {
+  color: #fff;
+  background: var(--mars);
+  border-color: var(--mars);
+}
+.history-item h4 {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.history-item p {
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 780px;
+}
+
 /* ── CAPABILITY NEW BADGE ── */
 .cap-new {
   font-family: var(--mono);
